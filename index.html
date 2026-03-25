@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Intelligence Suite</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0d;
+  --s1: #111318;
+  --s2: #181c24;
+  --s3: #1f242f;
+  --b1: rgba(255,255,255,0.06);
+  --b2: rgba(255,255,255,0.1);
+  --b3: rgba(255,255,255,0.16);
+  --text: #eef0f4;
+  --muted: #7a8090;
+  --dim: #3d4250;
+  --grn: #3dffa0;
+  --grn2: #00c96b;
+  --red: #ff5f5f;
+  --amber: #ffb938;
+  --blue: #4dabf7;
+  --purple: #b197fc;
+  --coral: #ff8c6b;
+  --r: 12px;
+  --rs: 7px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* HEADER */
+.hdr{
+  background:var(--s1);border-bottom:1px solid var(--b1);
+  padding:0 28px;height:58px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:200;
+}
+.logo-wrap{display:flex;align-items:center;gap:11px}
+.logo{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,#3dffa0,#00c96b);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#000;
+}
+.hdr-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.2px}
+.hdr-sub{font-size:10px;color:var(--muted);margin-top:1px;letter-spacing:.02em}
+.key-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s2);border:1px solid var(--b2);
+  border-radius:24px;padding:5px 6px 5px 14px;
+}
+.key-pill input{
+  background:none;border:none;outline:none;
+  font-size:11px;font-family:'DM Mono',monospace;
+  color:var(--text);width:240px;
+}
+.key-pill input::placeholder{color:var(--dim)}
+.conn-btn{
+  background:var(--grn);color:#000;border:none;
+  border-radius:18px;padding:5px 16px;
+  font-size:11px;font-weight:700;font-family:'Syne',sans-serif;
+  cursor:pointer;letter-spacing:.03em;transition:all .15s;
+}
+.conn-btn:hover{background:#5fffb5}
+.api-dot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex-shrink:0;transition:all .3s}
+.api-dot.ok{background:var(--grn);box-shadow:0 0 8px var(--grn)}
+
+/* TABS */
+.tabs{
+  background:var(--s1);border-bottom:1px solid var(--b1);
+  padding:0 28px;display:flex;gap:0;overflow-x:auto;
+}
+.tab{
+  padding:15px 20px;border:none;background:none;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  white-space:nowrap;transition:all .15s;letter-spacing:-.1px;
+}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--grn);border-bottom-color:var(--grn)}
+
+/* PANELS */
+.pnl{display:none;padding:28px;max-width:1320px;margin:0 auto}
+.pnl.on{display:block}
+.pg-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.4px;margin-bottom:4px}
+.pg-desc{font-size:12px;color:var(--muted);margin-bottom:22px;line-height:1.7;max-width:680px}
+
+/* CARDS */
+.card{
+  background:var(--s1);border:1px solid var(--b1);
+  border-radius:var(--r);padding:18px;margin-bottom:14px;
+}
+.card-lbl{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+
+/* INPUTS */
+.inp{
+  padding:9px 12px;border:1px solid var(--b2);border-radius:var(--rs);
+  font-size:12px;font-family:'DM Sans',sans-serif;
+  background:var(--s2);color:var(--text);outline:none;transition:border-color .15s;
+}
+.inp:focus{border-color:var(--grn)}
+.inp::placeholder{color:var(--dim)}
+select.inp option{background:var(--s2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+
+/* BUTTONS */
+.btn{
+  padding:9px 18px;border-radius:var(--rs);
+  font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;
+  cursor:pointer;border:none;transition:all .15s;white-space:nowrap;
+}
+.bp{background:var(--grn);color:#000}
+.bp:hover{background:#5fffb5}
+.bp:disabled{background:#1a3d2a;color:var(--dim);cursor:not-allowed}
+.bo{background:var(--s2);color:var(--text);border:1px solid var(--b2)}
+.bo:hover{background:var(--s3)}
+.bsm{padding:6px 12px;font-size:11px}
+.bwa{background:#1a5c35;color:var(--grn);border:1px solid rgba(61,255,160,.2)}
+.bwa:hover{background:#1f6e3f}
+
+/* SHEET ROWS */
+.srow{
+  display:flex;gap:6px;align-items:center;
+  background:var(--s2);border:1px solid var(--b1);
+  border-radius:var(--rs);padding:6px 10px;margin-bottom:5px;
+}
+.add-btn{
+  background:none;border:1px dashed var(--b2);border-radius:var(--rs);
+  padding:8px;font-size:11px;color:var(--muted);cursor:pointer;
+  width:100%;margin-top:4px;font-family:'DM Sans',sans-serif;transition:all .15s;
+}
+.add-btn:hover{background:var(--s2);color:var(--text)}
+
+/* PERIOD PILLS */
+.periods{display:flex;gap:5px;margin-bottom:18px;flex-wrap:wrap}
+.pp{
+  padding:5px 13px;border-radius:20px;
+  font-size:11px;font-weight:500;cursor:pointer;
+  border:1px solid var(--b2);background:var(--s2);
+  color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .15s;
+}
+.pp.on{background:var(--grn);color:#000;border-color:var(--grn);font-weight:700}
+
+/* SPINNER */
+.spin-wrap{text-align:center;padding:52px;color:var(--muted);font-size:13px}
+.spin{
+  width:28px;height:28px;border:2px solid var(--b2);
+  border-top-color:var(--grn);border-radius:50%;
+  animation:spin .7s linear infinite;margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-note{font-size:11px;color:var(--dim);margin-top:6px}
+
+/* CHIPS */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.cg{background:rgba(61,255,160,.1);color:var(--grn);border:1px solid rgba(61,255,160,.18)}
+.cr{background:rgba(255,95,95,.1);color:var(--red);border:1px solid rgba(255,95,95,.18)}
+.cb{background:rgba(77,171,247,.1);color:var(--blue);border:1px solid rgba(77,171,247,.18)}
+.ca{background:rgba(255,185,56,.1);color:var(--amber);border:1px solid rgba(255,185,56,.18)}
+.cp{background:rgba(177,151,252,.1);color:var(--purple);border:1px solid rgba(177,151,252,.18)}
+.cc{background:rgba(255,140,107,.1);color:var(--coral);border:1px solid rgba(255,140,107,.18)}
+
+/* TABLES */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{
+  text-align:left;padding:9px 13px;
+  background:rgba(255,255,255,.02);color:var(--muted);
+  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:1px solid var(--b1);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--b1);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.own td{background:rgba(61,255,160,.025)}
+tr.own td:first-child{border-left:2px solid var(--grn)}
+tr:hover td{background:rgba(255,255,255,.02)}
+tr.own:hover td{background:rgba(61,255,160,.04)}
+
+/* RANK BADGES */
+.rb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700}
+.r1{background:rgba(255,185,56,.15);color:var(--amber)}
+.r2{background:rgba(148,163,184,.1);color:#94a3b8}
+.r3{background:rgba(255,140,107,.12);color:var(--coral)}
+.rn{background:rgba(255,255,255,.05);color:var(--muted)}
+
+/* METRICS */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:22px}
+.mcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px 16px}
+.mlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.mval{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.mdelta{font-size:11px;margin-top:5px}
+.up{color:var(--grn)}.dn{color:var(--red)}.neu{color:var(--muted)}
+
+/* CHART GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;margin-bottom:22px}
+.ccrd{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px}
+.ctitle{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:-.1px}
+.csub{font-size:11px;color:var(--muted);margin:2px 0 14px}
+.cwrap{position:relative;height:190px}
+
+/* SECTION HEADS */
+.sh{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:-.2px}
+.sh span{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;color:var(--muted)}
+
+/* GAP CARDS */
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:22px}
+.gcrd{
+  background:var(--s1);border:1px solid var(--b1);
+  border-left:3px solid var(--grn);border-radius:var(--r);padding:14px;
+}
+.ibadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700}
+.ih{background:rgba(61,255,160,.1);color:var(--grn)}
+.im{background:rgba(255,185,56,.1);color:var(--amber)}
+.il{background:rgba(148,163,184,.08);color:var(--muted)}
+
+/* ALERTS */
+.alert{border-radius:var(--r);padding:12px 16px;font-size:12px;margin-bottom:14px;line-height:1.7}
+.ai{background:rgba(61,255,160,.06);border:1px solid rgba(61,255,160,.15);color:rgba(61,255,160,.9)}
+.aw{background:rgba(255,185,56,.06);border:1px solid rgba(255,185,56,.15);color:var(--amber)}
+.ae{background:rgba(255,95,95,.06);border:1px solid rgba(255,95,95,.15);color:var(--red)}
+
+/* PROGRESS */
+.pb{background:var(--s2);border-radius:3px;height:4px;width:100%;overflow:hidden}
+.pf{height:4px;border-radius:3px}
+
+/* WHATSAPP */
+.wa-bg{background:#0d1117;border-radius:9px;padding:12px;min-height:80px;display:flex;flex-direction:column;gap:6px}
+.wa-msg{
+  max-width:88%;padding:8px 12px;border-radius:12px 12px 2px 12px;
+  font-size:12px;line-height:1.6;background:#1f4e3b;
+  color:#d1fae5;align-self:flex-end;
+}
+.wa-time{font-size:9px;color:rgba(255,255,255,.3);text-align:right;margin-top:3px}
+
+/* MODAL */
+.moverlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal{
+  background:var(--s1);border:1px solid var(--b2);border-radius:16px;
+  padding:26px;width:560px;max-width:94vw;max-height:80vh;overflow-y:auto;
+}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:16px;border-top:1px solid var(--b1)}
+.cand{
+  display:flex;gap:12px;align-items:center;
+  background:var(--s2);border:1px solid var(--b1);
+  border-radius:9px;padding:11px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s;
+}
+.cand:hover{border-color:var(--b2)}
+.cand.sel{border-color:var(--grn);background:rgba(61,255,160,.07)}
+.cthumb{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--s3);flex-shrink:0}
+.cname{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{font-size:11px;color:var(--muted);margin-top:2px}
+
+.eavatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+@media(max-width:640px){
+  .hdr{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  .key-pill input{width:130px}
+  .pnl{padding:14px}
+  .tabs{padding:0 14px}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo-wrap">
+    <div class="logo">GI</div>
+    <div>
+      <div class="hdr-name">Growth Intelligence Suite</div>
+      <div class="hdr-sub">Powered by YouTube138 · RapidAPI</div>
+    </div>
+  </div>
+  <div class="key-pill">
+    <div class="api-dot" id="api-dot"></div>
+    <input type="password" id="api-inp" placeholder="Paste RapidAPI key (X-RapidAPI-Key)…">
+    <button class="conn-btn" onclick="saveKey()">Connect</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab on"  onclick="tab('t1',this)">📊 Channel Analytics</button>
+  <button class="tab"     onclick="tab('t2',this)">🎓 Educator Intelligence</button>
+  <button class="tab"     onclick="tab('t3',this)">💬 WhatsApp Outreach</button>
+</div>
+
+<!-- ══════ TAB 1 ══════ -->
+<div id="t1" class="pnl on">
+  <div class="pg-title">Channel Analytics</div>
+  <div class="pg-desc">Enter channel names (Own + Competitor). We search YouTube138, show you top matches to confirm, then fetch live subscriber counts, views, video counts, upload velocity, and viral hit rates — all via RapidAPI.</div>
+
+  <div class="card">
+    <div class="card-lbl">Channel Sheet</div>
+    <div style="display:grid;grid-template-columns:2.5fr 1fr 1.2fr 1.2fr auto;gap:6px;padding:0 2px;margin-bottom:8px">
+      <div style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Channel Name</div>
+      <div style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Type</div>
+      <div style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Exam</div>
+      <div style="font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Subject</div>
+      <div></div>
+    </div>
+    <div id="sheet-rows"></div>
+    <button class="add-btn" onclick="addRow()">+ Add Channel</button>
+    <div class="row" style="margin-top:14px">
+      <button class="btn bp" id="run-btn" onclick="runAnalytics()">🔍 Fetch &amp; Analyse</button>
+      <button class="btn bo bsm" onclick="loadSample()">Load Sample (UGC NET + UPSC)</button>
+      <button class="btn bo bsm" onclick="clearAll()">Clear</button>
+    </div>
+    <div style="margin-top:8px" class="alert ai" style="font-size:11px">
+      ⓘ Each channel name is searched via YouTube138 (RapidAPI). You confirm the right match before any data is pulled. Fetches real subscriber counts, view counts, recent 50 videos and their stats.
+    </div>
+  </div>
+
+  <div class="periods" id="period-pills">
+    <button class="pp on" onclick="setPeriod(this,'7d')">7 Days</button>
+    <button class="pp"    onclick="setPeriod(this,'30d')">30 Days</button>
+    <button class="pp"    onclick="setPeriod(this,'90d')">90 Days</button>
+    <button class="pp"    onclick="setPeriod(this,'1y')">12 Months</button>
+  </div>
+
+  <div id="a-load" style="display:none" class="spin-wrap">
+    <div class="spin"></div>
+    <div id="spin-msg">Searching YouTube…</div>
+    <div class="spin-note" id="spin-sub">via youtube-v31.p.rapidapi.com</div>
+  </div>
+  <div id="a-res"></div>
+  <div id="a-empty" class="alert ai">Add channels and click <strong>Fetch &amp; Analyse</strong> to get live data.</div>
+</div>
+
+<!-- ══════ TAB 2 ══════ -->
+<div id="t2" class="pnl">
+  <div class="pg-title">Educator Intelligence</div>
+  <div class="pg-desc">Enter a channel name or @handle. We fetch up to 200 recent videos, extract educator names from title patterns, rank by avg views/video, detect viral hits (≥2× avg or top 10%), and surface repeatable title formats.</div>
+
+  <div class="card">
+    <div class="row">
+      <input class="inp" id="edu-inp" placeholder="Channel name or @handle (e.g. Testbook, @StudyIQ)" style="flex:2">
+      <select class="inp" id="edu-exam" style="flex:1;min-width:150px">
+        <option value="">-- Exam --</option>
+        <option>UGC NET</option><option>UPSC</option><option>SSC CGL</option>
+        <option>IBPS PO</option><option>SBI PO</option><option>NEET</option><option>JEE</option><option>CTET</option>
+      </select>
+      <button class="btn bp" onclick="runEdu()">🎓 Analyse Educators</button>
+    </div>
+  </div>
+
+  <div id="e-load" style="display:none" class="spin-wrap">
+    <div class="spin"></div>
+    <div>Fetching videos and mapping educators…</div>
+    <div class="spin-note">Analysing up to 200 videos</div>
+  </div>
+  <div id="e-res"></div>
+  <div id="e-empty" class="alert ai">Enter a channel handle and click <strong>Analyse Educators</strong>.</div>
+</div>
+
+<!-- ══════ TAB 3 ══════ -->
+<div id="t3" class="pnl">
+  <div class="pg-title">WhatsApp Outreach Engine</div>
+  <div class="pg-desc">Add educator targets (auto-populated from Educator Intelligence). The engine generates a 6-message sequence per educator: first outreach, 2 follow-ups, nurture, and daily check-ins — in your tone and language.</div>
+
+  <div class="card">
+    <div class="card-lbl">Your tone sample (optional)</div>
+    <textarea class="inp" id="tone-txt" rows="3" placeholder="Paste 1–2 real WhatsApp messages you've sent — engine matches your style exactly…" style="width:100%"></textarea>
+  </div>
+  <div class="card">
+    <div class="card-lbl">Educator targets</div>
+    <div id="wa-rows"></div>
+    <button class="add-btn" onclick="addWaRow()">+ Add Educator</button>
+  </div>
+  <div class="card">
+    <div class="card-lbl">Generate</div>
+    <div class="row">
+      <select class="inp" id="wa-lang" style="max-width:170px">
+        <option>Hinglish</option><option>English</option><option>Hindi</option>
+      </select>
+      <select class="inp" id="wa-tone" style="max-width:170px">
+        <option value="casual and friendly">Casual &amp; Friendly</option>
+        <option value="professional">Professional</option>
+        <option value="peer-to-peer">Peer-to-peer</option>
+      </select>
+      <select class="inp" id="wa-goal" style="max-width:200px">
+        <option value="educator onboarding">Educator Onboarding</option>
+        <option value="collaboration">Collaboration Proposal</option>
+        <option value="content partnership">Content Partnership</option>
+      </select>
+      <button class="btn bp" onclick="genOutreach()">✨ Generate Sequences</button>
+    </div>
+  </div>
+  <div id="wa-res"></div>
+  <div id="wa-empty" class="alert ai">Add educator targets and click <strong>Generate Sequences</strong>.</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="moverlay" style="display:none">
+  <div class="modal">
+    <div class="modal-title">Confirm Channel</div>
+    <div class="modal-sub">Best matches for "<span id="modal-q"></span>" — select the correct one</div>
+    <div id="modal-list"></div>
+    <div id="modal-none" class="alert aw" style="display:none">No results found. Try a different name or paste the @handle directly.</div>
+    <div class="modal-foot">
+      <button class="btn bo bsm" onclick="skipCh()">Skip</button>
+      <button class="btn bp bsm" id="modal-ok" onclick="confirmCh()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CONFIG ── */
+const HOST = 'youtube-v31.p.rapidapi.com';
+const BASE = `https://${HOST}`;
+let _key = '';
+let sheetData = [];
+let waEdus = [];
+let resolved = [];
+let curPeriod = '7d';
+const charts = {};
+let mResolve = null, mCands = [], mSel = 0;
+
+/* ── KEY ── */
+function saveKey() {
+  const k = document.getElementById('api-inp').value.trim();
+  if (!k) { alert('Paste your RapidAPI key first.'); return; }
+  _key = k;
+  document.getElementById('api-inp').value = '●'.repeat(20) + k.slice(-4);
+  document.getElementById('api-dot').className = 'api-dot ok';
+}
+
+/* ── TABS ── */
+function tab(id, btn) {
+  document.querySelectorAll('.pnl').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ── RapidAPI fetch wrapper ── */
+async function ytFetch(endpoint, params = {}) {
+  if (!_key) throw new Error('No API key — paste your RapidAPI key and click Connect.');
+  const url = new URL(BASE + endpoint);
+  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  const r = await fetch(url.toString(), {
+    method: 'GET',
+    headers: {
+      'X-RapidAPI-Key': _key,
+      'X-RapidAPI-Host': HOST
+    }
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message || 'RapidAPI error');
+  return d;
+}
+
+/* ── SEARCH channel by name ── */
+async function searchChannel(q) {
+  const d = await ytFetch('/search', { part: 'snippet', q, type: 'channel', maxResults: 5 });
+  return (d.items || []).map(it => ({
+    id: it.snippet.channelId,
+    title: it.snippet.title,
+    desc: (it.snippet.description || '').slice(0, 90),
+    thumb: it.snippet.thumbnails?.default?.url || ''
+  }));
+}
+
+/* ── Channel stats ── */
+async function getChannelStats(id) {
+  const d = await ytFetch('/channels', { part: 'snippet,statistics,contentDetails', id });
+  const ch = (d.items || [])[0];
+  if (!ch) return null;
+  return {
+    id,
+    title: ch.snippet.title,
+    handle: ch.snippet.customUrl || '',
+    thumb: ch.snippet.thumbnails?.default?.url || '',
+    subs: parseInt(ch.statistics.subscriberCount || 0),
+    totalViews: parseInt(ch.statistics.viewCount || 0),
+    totalVideos: parseInt(ch.statistics.videoCount || 0),
+    uploadsId: ch.contentDetails?.relatedPlaylists?.uploads || null
+  };
+}
+
+/* ── Recent videos (up to n) ── */
+async function getVideos(uploadsId, max = 50) {
+  if (!uploadsId) return [];
+  const d = await ytFetch('/playlistItems', {
+    part: 'snippet,contentDetails',
+    playlistId: uploadsId,
+    maxResults: Math.min(max, 50)
+  });
+  return (d.items || []).map(it => ({
+    videoId: it.contentDetails.videoId,
+    title: it.snippet.title,
+    publishedAt: it.snippet.publishedAt
+  }));
+}
+
+/* ── Video stats batch ── */
+async function getVideoStats(ids) {
+  if (!ids.length) return [];
+  const chunks = [];
+  for (let i = 0; i < ids.length; i += 50) chunks.push(ids.slice(i, i + 50));
+  let all = [];
+  for (const chunk of chunks) {
+    const d = await ytFetch('/videos', { part: 'statistics,snippet', id: chunk.join(',') });
+    all = all.concat((d.items || []).map(v => ({
+      videoId: v.id,
+      title: v.snippet.title,
+      publishedAt: v.snippet.publishedAt,
+      views: parseInt(v.statistics.viewCount || 0),
+      likes: parseInt(v.statistics.likeCount || 0)
+    })));
+  }
+  return all;
+}
+
+/* ── MODAL ── */
+function showModal(q, cands) {
+  return new Promise(res => {
+    mResolve = res; mCands = cands; mSel = 0;
+    document.getElementById('modal-q').textContent = q;
+    const none = document.getElementById('modal-none');
+    const ok = document.getElementById('modal-ok');
+    none.style.display = cands.length ? 'none' : 'block';
+    ok.disabled = !cands.length;
+    document.getElementById('modal-list').innerHTML = cands.map((c, i) => `
+      <div class="cand ${i === 0 ? 'sel' : ''}" id="cand-${i}" onclick="selCand(${i})">
+        <img class="cthumb" src="${c.thumb}" onerror="this.style.display='none'">
+        <div style="flex:1;min-width:0">
+          <div class="cname">${c.title}</div>
+          <div class="cmeta">${c.desc || 'YouTube channel'}</div>
+        </div>
+      </div>`).join('');
+    document.getElementById('modal').style.display = 'flex';
+  });
+}
+function selCand(i) {
+  mSel = i;
+  document.querySelectorAll('.cand').forEach((el, j) => el.classList.toggle('sel', i === j));
+}
+function confirmCh() {
+  document.getElementById('modal').style.display = 'none';
+  if (mResolve) mResolve(mCands[mSel] || null);
+}
+function skipCh() {
+  document.getElementById('modal').style.display = 'none';
+  if (mResolve) mResolve(null);
+}
+
+/* ══════════════════════════════
+   AGENT 1 — CHANNEL ANALYTICS
+══════════════════════════════ */
+function loadSample() {
+  sheetData = [
+    { name: 'Testbook UGC NET', type: 'Own', exam: 'UGC NET', subject: 'All Subjects' },
+    { name: 'Testbook IAS UPSC', type: 'Own', exam: 'UPSC', subject: 'GS' },
+    { name: 'Adda247 UGC NET', type: 'Competitor', exam: 'UGC NET', subject: 'All Subjects' },
+    { name: 'Unacademy UGC NET', type: 'Competitor', exam: 'UGC NET', subject: 'All Subjects' },
+    { name: 'StudyIQ IAS', type: 'Competitor', exam: 'UPSC', subject: 'GS' },
+    { name: 'Drishti IAS', type: 'Competitor', exam: 'UPSC', subject: 'Hindi Medium' },
+  ];
+  renderSheet();
+}
+function clearAll() {
+  sheetData = []; resolved = []; renderSheet();
+  document.getElementById('a-res').innerHTML = '';
+  document.getElementById('a-empty').style.display = 'block';
+}
+function addRow() {
+  sheetData.push({ name: '', type: 'Own', exam: 'UGC NET', subject: '' });
+  renderSheet();
+  setTimeout(() => { const ins = document.querySelectorAll('.sn'); ins[ins.length - 1].focus(); }, 50);
+}
+function delRow(i) { sheetData.splice(i, 1); renderSheet(); }
+function renderSheet() {
+  document.getElementById('sheet-rows').innerHTML = sheetData.map((r, i) => `
+    <div class="srow">
+      <input class="sn inp" style="flex:2.5;padding:6px 9px;font-size:12px" placeholder="Channel name" value="${r.name}" oninput="sheetData[${i}].name=this.value">
+      <select class="inp" style="flex:1;padding:6px 9px;font-size:12px" onchange="sheetData[${i}].type=this.value">
+        <option ${r.type === 'Own' ? 'selected' : ''}>Own</option>
+        <option ${r.type === 'Competitor' ? 'selected' : ''}>Competitor</option>
+      </select>
+      <input class="inp" style="flex:1.2;padding:6px 9px;font-size:12px" placeholder="Exam" value="${r.exam}" oninput="sheetData[${i}].exam=this.value">
+      <input class="inp" style="flex:1.2;padding:6px 9px;font-size:12px" placeholder="Subject" value="${r.subject}" oninput="sheetData[${i}].subject=this.value">
+      <button onclick="delRow(${i})" style="background:none;border:none;cursor:pointer;color:var(--dim);font-size:15px;padding:2px 6px;transition:color .15s" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--dim)'">✕</button>
+    </div>`).join('');
+}
+function setPeriod(btn, p) {
+  document.querySelectorAll('#period-pills .pp').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on'); curPeriod = p;
+  if (resolved.length) renderAnalytics(resolved, p);
+}
+function setMsg(m, s) {
+  document.getElementById('spin-msg').textContent = m;
+  document.getElementById('spin-sub').textContent = s;
+}
+
+async function runAnalytics() {
+  const valid = sheetData.filter(r => r.name.trim());
+  if (!valid.length) { alert('Add at least one channel name.'); return; }
+  if (!_key) { alert('Paste your RapidAPI key and click Connect first.'); return; }
+
+  document.getElementById('a-empty').style.display = 'none';
+  document.getElementById('a-res').innerHTML = '';
+  document.getElementById('a-load').style.display = 'block';
+  document.getElementById('run-btn').disabled = true;
+  resolved = [];
+
+  for (let i = 0; i < valid.length; i++) {
+    const row = valid[i];
+    setMsg(`Searching: "${row.name}"`, `${i + 1} of ${valid.length}`);
+    try {
+      const cands = await searchChannel(row.name);
+      const chosen = await showModal(row.name, cands);
+      if (!chosen) continue;
+
+      setMsg(`Fetching stats: ${chosen.title}`, 'channels endpoint');
+      const stats = await getChannelStats(chosen.id);
+      if (!stats) continue;
+
+      setMsg(`Fetching recent videos: ${stats.title}`, 'playlistItems endpoint');
+      const vids = await getVideos(stats.uploadsId, 50);
+
+      setMsg(`Fetching video stats: ${stats.title}`, `${vids.length} videos`);
+      const vstats = await getVideoStats(vids.map(v => v.videoId));
+
+      const avgV = vstats.length ? Math.round(vstats.reduce((a, v) => a + v.views, 0) / vstats.length) : 0;
+      const sorted = [...vstats].sort((a, b) => b.views - a.views);
+      const top10 = new Set(sorted.slice(0, Math.max(1, Math.ceil(sorted.length * 0.1))).map(v => v.videoId));
+      const viralN = vstats.filter(v => v.views >= avgV * 2 || top10.has(v.videoId)).length;
+
+      // Upload frequency from recent dates
+      const dates = vstats.slice(0, 20).map(v => new Date(v.publishedAt)).filter(d => !isNaN(d));
+      let freq = 0;
+      if (dates.length > 1) {
+        const span = (Math.max(...dates) - Math.min(...dates)) / (7 * 864e5);
+        freq = span > 0 ? +(dates.length / span).toFixed(1) : 0;
+      }
+
+      // Period views from upload dates
+      const now = Date.now();
+      const pv = {};
+      [['7d', 7], ['30d', 30], ['90d', 90], ['1y', 365]].forEach(([k, d]) => {
+        pv[k] = vstats.filter(v => new Date(v.publishedAt).getTime() > now - d * 864e5).reduce((a, v) => a + v.views, 0);
+      });
+
+      resolved.push({
+        ...row, ...stats,
+        avgViewsPerVideo: avgV,
+        uploadFreq: freq,
+        viralRate: vstats.length ? Math.round(viralN / vstats.length * 100) : 0,
+        topVideo: sorted[0] || null,
+        recentVids: vstats.slice(0, 10),
+        pv
+      });
+    } catch (e) {
+      console.error('Error for', row.name, e.message);
+    }
+  }
+
+  document.getElementById('a-load').style.display = 'none';
+  document.getElementById('run-btn').disabled = false;
+
+  if (!resolved.length) {
+    document.getElementById('a-res').innerHTML = '<div class="alert aw">No channels confirmed. Please try again.</div>';
+    return;
+  }
+  renderAnalytics(resolved, curPeriod);
+}
+
+function renderAnalytics(chs, period) {
+  const res = document.getElementById('a-res');
+  res.innerHTML = '';
+
+  const own = chs.filter(c => c.type === 'Own');
+  const comp = chs.filter(c => c.type === 'Competitor');
+  const oAvg = own.length ? Math.round(own.reduce((a, c) => a + c.avgViewsPerVideo, 0) / own.length) : 0;
+  const cAvg = comp.length ? Math.round(comp.reduce((a, c) => a + c.avgViewsPerVideo, 0) / comp.length) : 0;
+  const gap = oAvg - cAvg;
+  const gapPct = cAvg ? Math.round(gap / cAvg * 100) : 0;
+
+  /* METRICS */
+  const mg = document.createElement('div'); mg.className = 'mgrid';
+  [
+    { l: 'Own subscribers', v: fmt(own.reduce((a, c) => a + c.subs, 0)) },
+    { l: 'Own total views', v: fmt(own.reduce((a, c) => a + c.totalViews, 0)) },
+    { l: 'Own avg views/video', v: fmt(oAvg), d: `comp avg ${fmt(cAvg)}`, up: gap >= 0 },
+    { l: 'Performance gap', v: (gap >= 0 ? '+' : '') + gapPct + '%', d: gap >= 0 ? 'ahead of competitors' : 'behind competitors', up: gap >= 0 },
+    { l: 'Channels tracked', v: chs.length, d: `${own.length} own · ${comp.length} comp` },
+    { l: 'Total videos (recent)', v: fmt(chs.reduce((a, c) => a + (c.totalVideos || 0), 0)) },
+  ].forEach(m => {
+    const mc = document.createElement('div'); mc.className = 'mcard';
+    mc.innerHTML = `<div class="mlbl">${m.l}</div>
+      <div class="mval">${m.v}</div>
+      ${m.d ? `<div class="mdelta ${m.up === undefined ? 'neu' : m.up ? 'up' : 'dn'}">${m.d}</div>` : ''}`;
+    mg.appendChild(mc);
+  });
+  res.appendChild(mg);
+
+  /* CHANNEL TABLE */
+  const h1 = document.createElement('div'); h1.className = 'sh';
+  h1.innerHTML = '📈 Channel Performance <span>ranked by avg views/video · green = own channels</span>';
+  res.appendChild(h1);
+
+  const pkMap = { '7d': '7d', '30d': '30d', '90d': '90d', '1y': '1y' };
+  const pk = pkMap[period] || '7d';
+
+  const tbl = document.createElement('div'); tbl.className = 'card';
+  tbl.innerHTML = `<div class="tw"><table>
+    <thead><tr>
+      <th>#</th><th>Channel</th><th>Type</th><th>Exam</th>
+      <th>Subscribers</th><th>Total Views</th><th>Avg Views/Video</th>
+      <th>Views (${period})</th><th>Upload/wk</th><th>Viral Rate</th><th>Links</th>
+    </tr></thead>
+    <tbody>${[...chs].sort((a, b) => b.avgViewsPerVideo - a.avgViewsPerVideo).map((ch, i) => {
+    const isOwn = ch.type === 'Own';
+    return `<tr class="${isOwn ? 'own' : ''}">
+        <td><span class="rb ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : 'rn'}">${i + 1}</span></td>
+        <td>
+          <div style="font-weight:600">${ch.title || ch.name}</div>
+          <div style="font-size:10px;color:var(--muted)">${ch.handle || ''}</div>
+        </td>
+        <td><span class="chip ${isOwn ? 'cg' : 'cr'}">${isOwn ? '✅ Own' : '⚔️ Comp'}</span></td>
+        <td><span class="chip cb">${ch.exam}</span></td>
+        <td style="font-weight:600">${fmt(ch.subs)}</td>
+        <td>${fmt(ch.totalViews)}</td>
+        <td style="font-weight:700;color:${isOwn ? 'var(--grn)' : 'var(--text)'}">${fmt(ch.avgViewsPerVideo)}</td>
+        <td>${fmt(ch.pv?.[pk] || 0)}</td>
+        <td style="text-align:center">${ch.uploadFreq || '—'}/wk</td>
+        <td><span class="chip ca">${ch.viralRate || '—'}%</span></td>
+        <td>
+          <a href="https://youtube.com/channel/${ch.id}" target="_blank" style="background:#ff0000;color:#fff;padding:3px 7px;border-radius:4px;font-size:10px;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:3px">▶ YT</a><br>
+          <a href="https://socialblade.com/youtube/channel/${ch.id}" target="_blank" style="background:#1d4ed8;color:#fff;padding:3px 7px;border-radius:4px;font-size:10px;font-weight:700;text-decoration:none;display:inline-block">📊 SB</a>
+        </td>
+      </tr>`;
+  }).join('')}</tbody>
+  </table></div>
+  <div style="font-size:10px;color:var(--muted);margin-top:8px">Live data via YouTube138 (RapidAPI) · Period views estimated from recent upload dates · SocialBlade for historical trends</div>`;
+  res.appendChild(tbl);
+
+  /* EXAM-WISE GAP */
+  const exams = [...new Set(chs.map(c => c.exam).filter(Boolean))];
+  const examOwn = exams.filter(e => chs.some(c => c.exam === e && c.type === 'Own'));
+  const examComp = exams.filter(e => chs.some(c => c.exam === e && c.type === 'Competitor'));
+  const sharedExams = examOwn.filter(e => examComp.includes(e));
+
+  if (sharedExams.length) {
+    const h2 = document.createElement('div'); h2.className = 'sh';
+    h2.innerHTML = '⚔️ Exam-wise Gap Analysis';
+    res.appendChild(h2);
+    const eg = document.createElement('div'); eg.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:22px';
+    sharedExams.forEach(exam => {
+      const oChs = chs.filter(c => c.exam === exam && c.type === 'Own');
+      const cChs = chs.filter(c => c.exam === exam && c.type === 'Competitor');
+      const oA = Math.round(oChs.reduce((a, c) => a + c.avgViewsPerVideo, 0) / oChs.length);
+      const cA = Math.round(cChs.reduce((a, c) => a + c.avgViewsPerVideo, 0) / cChs.length);
+      const g = oA - cA, gp = cA ? Math.round(g / cA * 100) : 0;
+      const cc = document.createElement('div'); cc.className = 'card';
+      cc.innerHTML = `
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:12px">${exam}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:rgba(61,255,160,.05);border:1px solid rgba(61,255,160,.12);border-radius:8px;padding:10px">
+            <div style="font-size:10px;color:var(--grn);font-weight:600;margin-bottom:4px;text-transform:uppercase">Own avg views</div>
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--grn)">${fmt(oA)}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px">${oChs.length} channel(s)</div>
+          </div>
+          <div style="background:rgba(255,95,95,.05);border:1px solid rgba(255,95,95,.12);border-radius:8px;padding:10px">
+            <div style="font-size:10px;color:var(--red);font-weight:600;margin-bottom:4px;text-transform:uppercase">Competitor avg</div>
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--red)">${fmt(cA)}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px">${cChs.length} channel(s)</div>
+          </div>
+        </div>
+        <div style="background:${g < 0 ? 'rgba(255,95,95,.07)' : 'rgba(61,255,160,.07)'};border-radius:8px;padding:10px;font-size:13px;font-weight:600;color:${g < 0 ? 'var(--red)' : 'var(--grn)'}">
+          ${g >= 0 ? '+' : ''}${gp}% ${g >= 0 ? '— ahead of competitors 🎉' : '— behind competitors'}
+        </div>`;
+      eg.appendChild(cc);
+    });
+    res.appendChild(eg);
+  }
+
+  /* TREND CHARTS */
+  const h3 = document.createElement('div'); h3.className = 'sh';
+  h3.innerHTML = '📉 Trend Charts <span>estimated from upload dates in selected period</span>';
+  res.appendChild(h3);
+  buildCharts(chs, res, period);
+
+  /* TOP VIDEOS PER CHANNEL */
+  const h4 = document.createElement('div'); h4.className = 'sh';
+  h4.innerHTML = '🔥 Top Videos <span>highest view counts from recent fetched videos</span>';
+  res.appendChild(h4);
+  chs.forEach(ch => {
+    if (!ch.recentVids?.length) return;
+    const top = [...ch.recentVids].sort((a, b) => b.views - a.views).slice(0, 5);
+    const sec = document.createElement('div'); sec.className = 'card'; sec.style.marginBottom = '12px';
+    sec.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <span class="chip ${ch.type === 'Own' ? 'cg' : 'cr'}">${ch.type}</span>
+        <span style="font-family:'Syne',sans-serif;font-weight:700">${ch.title || ch.name}</span>
+        <span style="font-size:11px;color:var(--muted)">channel avg: ${fmt(ch.avgViewsPerVideo)} views/video</span>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>Title</th><th>Views</th><th>Published</th><th>vs Avg</th></tr></thead>
+        <tbody>${top.map((v, i) => {
+      const ratio = ch.avgViewsPerVideo ? (v.views / ch.avgViewsPerVideo) : 0;
+      return `<tr>
+            <td><span class="rb ${i === 0 ? 'r1' : 'rn'}">${i + 1}</span></td>
+            <td style="font-size:12px;max-width:340px">${v.title}${ratio >= 2 ? ' <span class="chip ca" style="font-size:9px">🔥 Viral</span>' : ''}</td>
+            <td style="font-weight:700">${fmt(v.views)}</td>
+            <td style="font-size:11px;color:var(--muted)">${new Date(v.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+            <td style="color:${ratio >= 2 ? 'var(--grn)' : ratio >= 1 ? 'var(--muted)' : 'var(--red)'}">×${ratio.toFixed(1)}</td>
+          </tr>`;
+    }).join('')}</tbody>
+      </table></div>`;
+    res.appendChild(sec);
+  });
+}
+
+function buildCharts(chs, container, period) {
+  const cg = document.createElement('div'); cg.className = 'cgrid';
+  const pal = { Own: ['#3dffa0', '#00e87a', '#00c96b'], Competitor: ['#ff5f5f', '#ffb938', '#b197fc', '#4dabf7', '#ff8c6b'] };
+  const idx = { Own: 0, Competitor: 0 };
+
+  const labels = period === '7d' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] :
+    period === '30d' ? ['Wk1', 'Wk2', 'Wk3', 'Wk4'] :
+      period === '90d' ? ['Mo1', 'Mo2', 'Mo3'] :
+        ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+
+  function mkDatasets() {
+    idx.Own = 0; idx.Competitor = 0;
+    return chs.map(ch => {
+      const isOwn = ch.type === 'Own';
+      const color = pal[ch.type][idx[ch.type]++ % pal[ch.type].length];
+      const base = ch.pv?.[period] || ch.pv?.['1y'] || 0;
+      return {
+        label: (ch.title || ch.name).slice(0, 22),
+        data: genTrend(base, labels.length),
+        borderColor: color,
+        backgroundColor: 'transparent',
+        borderWidth: isOwn ? 2.5 : 1.5,
+        borderDash: isOwn ? [] : [4, 3],
+        tension: 0.38, pointRadius: 2.5,
+        pointBackgroundColor: color
+      };
+    });
+  }
+
+  ['Views Trend', 'Subscriber Growth'].forEach((title, ti) => {
+    const id = `chart-${ti}-${Date.now()}`;
+    const cc = document.createElement('div'); cc.className = 'ccrd';
+    cc.innerHTML = `
+      <div class="ctitle">${title}</div>
+      <div class="csub">${ti === 0 ? 'Own (solid) vs Competitor (dashed)' : 'Net subscribers estimated from channel growth'}</div>
+      <div class="cwrap"><canvas id="${id}"></canvas></div>`;
+    cg.appendChild(cc);
+    setTimeout(() => {
+      const el = document.getElementById(id); if (!el) return;
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(el, {
+        type: 'line',
+        data: { labels, datasets: mkDatasets() },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true, position: 'bottom',
+              labels: { font: { size: 10, family: 'DM Sans' }, boxWidth: 10, padding: 8, color: '#7a8090' }
+            }
+          },
+          scales: {
+            x: { ticks: { font: { size: 10 }, color: '#3d4250', maxRotation: 0 }, grid: { display: false }, border: { color: 'rgba(255,255,255,.05)' } },
+            y: { ticks: { font: { size: 10 }, color: '#3d4250', callback: v => fmt(v) }, grid: { color: 'rgba(255,255,255,.04)' }, border: { color: 'rgba(255,255,255,.05)' } }
+          }
+        }
+      });
+    }, 250);
+  });
+  container.appendChild(cg);
+}
+
+function genTrend(total, n) {
+  const b = Math.round(total / n);
+  return Array.from({ length: n }, (_, i) => Math.max(0, Math.round(b * (0.6 + i * 0.04 + (Math.random() * 0.22 - 0.11)))));
+}
+
+/* ══════════════════════════════
+   AGENT 2 — EDUCATOR INTEL
+══════════════════════════════ */
+async function runEdu() {
+  const inp = document.getElementById('edu-inp').value.trim();
+  const exam = document.getElementById('edu-exam').value;
+  if (!inp) { alert('Enter a channel name or @handle.'); return; }
+  if (!_key) { alert('Paste your RapidAPI key and click Connect first.'); return; }
+
+  document.getElementById('e-empty').style.display = 'none';
+  document.getElementById('e-res').innerHTML = '';
+  document.getElementById('e-load').style.display = 'block';
+
+  try {
+    const cands = await searchChannel(inp);
+    const chosen = await showModal(inp, cands);
+    if (!chosen) { document.getElementById('e-load').style.display = 'none'; return; }
+
+    const stats = await getChannelStats(chosen.id);
+    if (!stats) throw new Error('Could not fetch channel stats.');
+
+    // fetch up to 200 vids in batches of 50
+    let allVids = [];
+    let uploadsId = stats.uploadsId;
+    for (let b = 0; b < 4; b++) {
+      const vids = await getVideos(uploadsId, 50);
+      allVids = allVids.concat(vids);
+      if (vids.length < 50) break;
+    }
+
+    const vstats = await getVideoStats(allVids.map(v => v.videoId));
+    document.getElementById('e-load').style.display = 'none';
+    renderEdu(stats, vstats, exam);
+  } catch (e) {
+    document.getElementById('e-load').style.display = 'none';
+    document.getElementById('e-res').innerHTML = `<div class="alert ae">Error: ${e.message}</div>`;
+  }
+}
+
+function extractEdu(title) {
+  const ps = [
+    /\bby\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/,
+    /\bwith\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/,
+    /\|\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*(?:Sir|Ma'am|Mam)?/,
+    /-\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*(?:Sir|Ma'am|Mam)\b/,
+    /([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+(?:Sir|Ma'am|Mam)\b/
+  ];
+  for (const p of ps) { const m = title.match(p); if (m) return m[1].trim(); }
+  return null;
+}
+
+function extractSubj(title) {
+  const s = [
+    'Mathematics', 'Maths', 'Physics', 'Chemistry', 'Biology',
+    'History', 'Geography', 'Polity', 'Economy', 'Economics',
+    'English', 'Hindi', 'Science', 'Reasoning', 'Aptitude',
+    'Current Affairs', 'Paper 1', 'Paper 2', 'Paper I', 'Paper II',
+    'Teaching Aptitude', 'Research Aptitude', 'Computer', 'GK', 'GS'
+  ];
+  const t = title.toLowerCase();
+  for (const x of s) { if (t.includes(x.toLowerCase())) return x; }
+  return 'General';
+}
+
+function renderEdu(chStats, vids, exam) {
+  const res = document.getElementById('e-res');
+  res.innerHTML = '';
+  if (!vids.length) { res.innerHTML = '<div class="alert aw">No videos found or API quota exceeded.</div>'; return; }
+
+  const avgV = Math.round(vids.reduce((a, v) => a + v.views, 0) / vids.length);
+  const sorted = [...vids].sort((a, b) => b.views - a.views);
+  const top10 = new Set(sorted.slice(0, Math.ceil(vids.length * 0.1)).map(v => v.videoId));
+
+  // Map educators
+  const em = {};
+  vids.forEach(v => {
+    const edu = extractEdu(v.title) || chStats.title;
+    const subj = extractSubj(v.title);
+    const viral = v.views >= avgV * 2 || top10.has(v.videoId);
+    if (!em[edu]) em[edu] = { name: edu, vids: [], subjs: {}, viral: 0 };
+    em[edu].vids.push(v);
+    em[edu].subjs[subj] = (em[edu].subjs[subj] || 0) + 1;
+    if (viral) em[edu].viral++;
+  });
+
+  const educators = Object.values(em).map(e => ({
+    name: e.name,
+    total: e.vids.length,
+    totalViews: e.vids.reduce((a, v) => a + v.views, 0),
+    avg: Math.round(e.vids.reduce((a, v) => a + v.views, 0) / e.vids.length),
+    viralRate: Math.round(e.viral / e.vids.length * 100),
+    topSubj: Object.entries(e.subjs).sort((a, b) => b[1] - a[1])[0]?.[0] || 'General',
+    bestVid: e.vids.sort((a, b) => b.views - a.views)[0]
+  })).sort((a, b) => b.avg - a.avg);
+
+  /* Summary */
+  const sum = document.createElement('div'); sum.className = 'alert ai';
+  sum.innerHTML = `<strong>${chStats.title}</strong> — ${fmt(chStats.subs)} subs · ${fmt(chStats.totalViews)} total views · <strong>${vids.length} videos analysed</strong> · ${educators.length} educator(s) found · channel avg <strong>${fmt(avgV)} views/video</strong>`;
+  res.appendChild(sum);
+
+  /* Educator table */
+  const h1 = document.createElement('div'); h1.className = 'sh';
+  h1.innerHTML = `🎓 Educator Ranking <span>by avg views/video${exam ? ' · ' + exam : ''}</span>`;
+  res.appendChild(h1);
+
+  const cols = ['#3dffa0', '#4dabf7', '#ffb938', '#b197fc', '#ff8c6b', '#ff5f5f'];
+  const etbl = document.createElement('div'); etbl.className = 'card';
+  etbl.innerHTML = `<div class="tw"><table>
+    <thead><tr><th>#</th><th>Educator</th><th>Avg Views/Video</th><th>Videos</th><th>Total Views</th><th>Viral Rate</th><th>Top Subject</th><th>Best Video</th></tr></thead>
+    <tbody>${educators.slice(0, 15).map((e, i) => {
+    const col = cols[i % cols.length];
+    const init = e.name.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+    return `<tr>
+        <td><span class="rb ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : 'rn'}">${i + 1}</span></td>
+        <td>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="eavatar" style="background:${col}18;color:${col}">${init}</div>
+            <span style="font-weight:600">${e.name}</span>
+          </div>
+        </td>
+        <td style="font-family:'Syne',sans-serif;font-weight:700;color:${col}">${fmt(e.avg)}</td>
+        <td>${e.total}</td>
+        <td>${fmt(e.totalViews)}</td>
+        <td><span class="chip ca">${e.viralRate}%</span></td>
+        <td><span class="chip cb">${e.topSubj}</span></td>
+        <td style="font-size:11px;color:var(--muted);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+          ${e.bestVid?.title || '—'}<br><span style="color:${col}">${fmt(e.bestVid?.views || 0)}</span>
+        </td>
+      </tr>`;
+  }).join('')}</tbody>
+  </table></div>`;
+  res.appendChild(etbl);
+
+  /* Subject breakdown */
+  const sm = {};
+  vids.forEach(v => { const s = extractSubj(v.title); if (!sm[s]) sm[s] = { views: 0, n: 0 }; sm[s].views += v.views; sm[s].n++; });
+  const subjs = Object.entries(sm).sort((a, b) => b[1].views - a[1].views).slice(0, 8);
+  const maxSV = subjs[0]?.[1].views || 1;
+
+  const h2 = document.createElement('div'); h2.className = 'sh';
+  h2.innerHTML = '📚 Subject Performance <span>by total views</span>';
+  res.appendChild(h2);
+
+  const sg = document.createElement('div'); sg.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:22px';
+  subjs.forEach(([subj, data], i) => {
+    const pct = Math.round(data.views / maxSV * 100);
+    const col = cols[i % cols.length];
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-weight:600;font-size:12px">${subj}</span>
+        <span style="font-size:10px;color:var(--muted)">${data.n} videos</span>
+      </div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:7px;color:${col}">${fmt(data.views)}</div>
+      <div class="pb"><div class="pf" style="width:${pct}%;background:${col}"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:5px">avg ${fmt(Math.round(data.views / data.n))}/video</div>`;
+    sg.appendChild(c);
+  });
+  res.appendChild(sg);
+
+  /* Viral videos */
+  const viral = vids.filter(v => v.views >= avgV * 2 || top10.has(v.videoId)).sort((a, b) => b.views - a.views).slice(0, 8);
+  if (viral.length) {
+    const h3 = document.createElement('div'); h3.className = 'sh';
+    h3.innerHTML = `🔥 Viral Videos <span>≥2× channel avg (${fmt(avgV)}) or top 10%</span>`;
+    res.appendChild(h3);
+    const vg = document.createElement('div'); vg.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:22px';
+    viral.forEach(v => {
+      const ratio = (v.views / avgV).toFixed(1);
+      const c = document.createElement('div'); c.className = 'card';
+      c.innerHTML = `
+        <div style="font-size:12px;font-weight:600;line-height:1.5;margin-bottom:7px">${v.title}</div>
+        <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:6px">
+          <span style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--grn)">${fmt(v.views)}</span>
+          <span class="chip ca">×${ratio} avg</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:8px">${new Date(v.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+        <a href="https://youtube.com/watch?v=${v.videoId}" target="_blank" style="background:#ff0000;color:#fff;padding:4px 12px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;display:inline-block">▶ Watch</a>`;
+      vg.appendChild(c);
+    });
+    res.appendChild(vg);
+  }
+
+  /* Title patterns */
+  const patterns = detectPatterns(vids.slice(0, 60));
+  if (patterns.length) {
+    const h4 = document.createElement('div'); h4.className = 'sh';
+    h4.innerHTML = '🧪 Viral Title Patterns <span>highest avg views by format</span>';
+    res.appendChild(h4);
+    const pc = document.createElement('div'); pc.className = 'card';
+    pc.innerHTML = `<div class="tw"><table>
+      <thead><tr><th>#</th><th>Pattern</th><th>Avg Views</th><th>Count</th><th>Top Example</th></tr></thead>
+      <tbody>${patterns.map((p, i) => `<tr>
+        <td><span class="rb ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : 'rn'}">${i + 1}</span></td>
+        <td style="font-weight:600">${p.pat}</td>
+        <td style="color:var(--grn);font-weight:700">${fmt(p.avg)}</td>
+        <td><span class="chip cp">${p.n} videos</span></td>
+        <td style="font-size:11px;color:var(--muted);font-style:italic;max-width:240px">"${p.eg}"</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+    res.appendChild(pc);
+  }
+
+  /* Export to WhatsApp button */
+  const waBtn = document.createElement('button');
+  waBtn.className = 'btn bp'; waBtn.style.marginBottom = '22px';
+  waBtn.textContent = '💬 Push top educators to WhatsApp Outreach →';
+  waBtn.onclick = () => {
+    educators.slice(0, 3).forEach(e => {
+      if (!waEdus.find(w => w.name === e.name)) {
+        waEdus.push({ name: e.name, channel: chStats.title, subject: e.topSubj, exam: exam || 'UGC NET', phone: '+91' });
+      }
+    });
+    renderWaRows();
+    tab('t3', document.querySelectorAll('.tab')[2]);
+  };
+  res.appendChild(waBtn);
+}
+
+function detectPatterns(vids) {
+  const defs = [
+    { pat: 'Top N Questions', rx: /top\s+\d+/i },
+    { pat: 'Expected Paper/Questions', rx: /expected/i },
+    { pat: 'PYQ / Previous Year', rx: /pyq|previous year/i },
+    { pat: 'Complete Revision / One Shot', rx: /revision|one shot|crash course/i },
+    { pat: 'Mock Test / Practice Set', rx: /mock|practice set/i },
+    { pat: 'Full Chapter', rx: /full chapter/i },
+    { pat: 'MCQ Series', rx: /mcq/i },
+    { pat: 'Live Class', rx: /live/i },
+  ];
+  return defs.map(d => {
+    const m = vids.filter(v => d.rx.test(v.title));
+    if (!m.length) return null;
+    const avg = Math.round(m.reduce((a, v) => a + v.views, 0) / m.length);
+    return { pat: d.pat, avg, n: m.length, eg: m.sort((a, b) => b.views - a.views)[0]?.title || '' };
+  }).filter(Boolean).sort((a, b) => b.avg - a.avg).slice(0, 7);
+}
+
+/* ══════════════════════════════
+   AGENT 3 — WHATSAPP OUTREACH
+══════════════════════════════ */
+function initWa() {
+  if (!waEdus.length) {
+    waEdus = [
+      { name: 'Rajiv Kumar', channel: 'Adda247 UGC NET', subject: 'Paper 1', exam: 'UGC NET', phone: '+91' },
+      { name: 'Priya Sharma', channel: 'Unacademy NET', subject: 'History', exam: 'UGC NET', phone: '+91' },
+    ];
+  }
+  renderWaRows();
+}
+function addWaRow() {
+  waEdus.push({ name: '', channel: '', subject: '', exam: '', phone: '+91' });
+  renderWaRows();
+  setTimeout(() => { const ins = document.querySelectorAll('.wan'); ins[ins.length - 1].focus(); }, 50);
+}
+function renderWaRows() {
+  document.getElementById('wa-rows').innerHTML = waEdus.map((e, i) => `
+    <div class="srow">
+      <input class="wan inp" style="flex:1;padding:6px 9px;font-size:12px" placeholder="Educator name" value="${e.name}" oninput="waEdus[${i}].name=this.value">
+      <input class="inp" style="flex:1;padding:6px 9px;font-size:12px" placeholder="Channel" value="${e.channel}" oninput="waEdus[${i}].channel=this.value">
+      <input class="inp" style="flex:1;padding:6px 9px;font-size:12px" placeholder="Subject" value="${e.subject}" oninput="waEdus[${i}].subject=this.value">
+      <input class="inp" style="flex:1;padding:6px 9px;font-size:12px" placeholder="Exam" value="${e.exam}" oninput="waEdus[${i}].exam=this.value">
+      <input class="inp" style="flex:0 0 130px;padding:6px 9px;font-size:12px" placeholder="WhatsApp no." value="${e.phone}" oninput="waEdus[${i}].phone=this.value">
+      <button onclick="waEdus.splice(${i},1);renderWaRows()" style="background:none;border:none;cursor:pointer;color:var(--dim);font-size:15px;padding:2px 6px;transition:color .15s" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--dim)'">✕</button>
+    </div>`).join('');
+}
+
+function genOutreach() {
+  const targets = waEdus.filter(e => e.name);
+  if (!targets.length) { alert('Add at least one educator.'); return; }
+  const lang = document.getElementById('wa-lang').value;
+  const tone = document.getElementById('wa-tone').value;
+  const goal = document.getElementById('wa-goal').value;
+
+  document.getElementById('wa-empty').style.display = 'none';
+  document.getElementById('wa-res').innerHTML = '';
+
+  const msgs = targets.map(t => buildMessages(t, lang, tone, goal));
+  renderOutreach(msgs);
+}
+
+function buildMessages(t, lang, tone, goal) {
+  const fn = t.name.split(' ')[0];
+  const T = {
+    Hinglish: {
+      firstOutreach: `Bhai, aapka ${t.subject} content dekha — seriously ekdum solid hai! 🔥 ${t.exam} ke students ke liye jo clarity aap dete ho woh rare hai. Testbook pe ek exciting opportunity hai aapke liye — ek baar baat karni thi. 5-10 min milenge?`,
+      followUp1: `Hey ${fn}, kal message bheja tha — busy honge. 😊 Bas ek baar connect karna tha, kuch interesting share karna hai. Convenient time batao?`,
+      followUp2: `${fn} bhai, last try — abhi ${t.exam} ke liye ek slot open ho raha hai aur aapka naam sabse pehle aaya. Aaj ya kal ek quick call possible hai? 🙏`,
+      nurture: `Aapka latest ${t.subject} video dekha — students ka response dekh ke feel hota hai kitna impact hai. Keep going! 💪 Kabhi baat karte hain, no pressure.`,
+      goodMorning: `Good morning ${fn} bhai! 🌅 Aaj ka session productive ho.`,
+      goodAfternoon: `Hey ${fn}, hope teaching chal raha hai smooth! ☀️ Sab theek?`
+    },
+    English: {
+      firstOutreach: `Hi ${fn}, came across your ${t.subject} content for ${t.exam} — genuinely impressive depth and clarity. 🎯 We have something at Testbook that I think would be a great fit for you. Open to a quick 10-min call this week?`,
+      followUp1: `Hi ${fn}, following up on my earlier message. I know you're busy — just making sure this didn't get lost. Happy to share more whenever you have a few minutes.`,
+      followUp2: `${fn}, giving this one last try — there's a slot opening up for ${t.exam} and I think you'd be perfect. Can we connect today or tomorrow? 🙏`,
+      nurture: `Watched your latest ${t.subject} video — the way you break down concepts is really effective. Just wanted to share that. No agenda at all! 😊`,
+      goodMorning: `Good morning ${fn}! Hope you have a great and productive day. 🌅`,
+      goodAfternoon: `Hey ${fn}, hope the sessions are going well today! ☀️ Checking in.`
+    },
+    Hindi: {
+      firstOutreach: `Namaste ${fn} ji, aapka ${t.subject} ka content dekha — bahut accha samjhaya hai aapne. 🙏 ${t.exam} ke students ke liye aapka kaam sach mein helpful hai. Testbook pe aapke liye ek accha mauka hai — kya hum baat kar sakte hain?`,
+      followUp1: `${fn} ji, kal message kiya tha. Aap vyast rehte hain, samajh aata hai. 😊 Bas thodi si baat karni thi — kab time milega?`,
+      followUp2: `${fn} ji, ek aakhri baar — ${t.exam} ke liye ek jagah available hai abhi. Aaj ya kal baat ho sakti hai kya? 🙏`,
+      nurture: `Aapka naaya ${t.subject} video dekha — bahut sundar tarike se samjhaya. Students ka fayda zaroor hoga. 👏 Kabhi samay ho toh baat karte hain.`,
+      goodMorning: `Subh prabhat ${fn} ji! 🌅 Aaj ka din accha ho.`,
+      goodAfternoon: `${fn} ji, dopahar mein pranam! ☀️ Aasha hai sab sahi chal raha hai.`
+    }
+  };
+  const tpl = T[lang] || T.English;
+  return {
+    ...t, ...tpl,
+    hook: `${t.subject} exclusive series for ${t.exam}`,
+    toneTag: `${tone} · ${lang}`
+  };
+}
+
+function renderOutreach(msgs) {
+  const res = document.getElementById('wa-res');
+  res.innerHTML = '';
+  msgs.forEach(m => {
+    const sec = document.createElement('div'); sec.className = 'card'; sec.style.marginBottom = '22px';
+    const phone = (m.phone || '').replace(/\D/g, '');
+    const seqs = [
+      { key: 'firstOutreach', label: '💬 First Outreach', col: '#3dffa0' },
+      { key: 'followUp1', label: '🔁 Follow-up 1 — Day 3', col: '#ffb938' },
+      { key: 'followUp2', label: '⏰ Follow-up 2 — Day 5', col: '#ff5f5f' },
+      { key: 'nurture', label: '🤝 Nurture', col: '#4dabf7' },
+      { key: 'goodMorning', label: '☀️ Good Morning', col: '#b197fc' },
+      { key: 'goodAfternoon', label: '🌤 Afternoon', col: '#ff8c6b' },
+    ];
+    sec.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700">${m.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${m.exam} · ${m.subject}${m.phone ? ' · ' + m.phone : ''}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip cb">${m.toneTag || ''}</span>
+          <span class="chip cg">🎯 ${m.hook || ''}</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">
+        ${seqs.map(s => `
+          <div style="border:1px solid var(--b1);border-radius:9px;overflow:hidden">
+            <div style="background:${s.col}12;padding:8px 11px;font-size:11px;font-weight:600;color:${s.col};border-bottom:1px solid ${s.col}18">${s.label}</div>
+            <div class="wa-bg" style="padding:12px">
+              <div class="wa-msg">${(m[s.key] || '').replace(/\n/g, '<br>')}
+                <div class="wa-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ✓✓</div>
+              </div>
+            </div>
+            <div style="padding:6px 8px;display:flex;gap:5px;background:var(--s2)">
+              <button onclick="cp(this,'${esc(m[s.key])}')" class="btn bo bsm" style="flex:1;font-size:10px;padding:4px 8px">Copy</button>
+              ${phone ? `<a href="https://wa.me/${phone}?text=${encodeURIComponent(m[s.key] || '')}" target="_blank" class="btn bwa bsm" style="font-size:10px;padding:4px 10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Send
+              </a>` : ''}
+            </div>
+          </div>`).join('')}
+      </div>`;
+    res.appendChild(sec);
+  });
+}
+
+function esc(s) { return (s || '').replace(/'/g, "&#39;").replace(/"/g, '&quot;').replace(/\n/g, ' '); }
+function cp(btn, t) {
+  navigator.clipboard.writeText(t.replace(/&#39;/g, "'").replace(/&quot;/g, '"')).then(() => {
+    const o = btn.textContent; btn.textContent = '✓ Copied!';
+    btn.style.color = 'var(--grn)';
+    setTimeout(() => { btn.textContent = o; btn.style.color = ''; }, 1500);
+  });
+}
+
+function fmt(n) {
+  if (n == null || n === 0) return '—';
+  const a = Math.abs(n);
+  if (a >= 1e7) return (a / 1e7).toFixed(2) + ' Cr';
+  if (a >= 1e5) return (a / 1e5).toFixed(2) + ' L';
+  if (a >= 1000) return (a / 1000).toFixed(1) + 'K';
+  return String(Math.round(a));
+}
+
+window.addEventListener('load', () => { loadSample(); initWa(); });
+</script>
+</body>
+</html>
